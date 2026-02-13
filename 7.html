@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width= 0, initial-scale=1.0">
+    <title>Tipe Data</title>
+</head>
+
+<body>
+
+    <!-- string -->
+    <script>
+        const nama_depan = "Reza";
+        const nama_belakang = "Ibrahim"
+
+        // '' : template literal
+        //interpolation: ${}
+        let nama = "Budi";
+        let alamat = "Bekasi";
+        let pesan = `Halo ${nama}, tinggal di ${alamat} yahh.`;
+        let angka1 = 1;
+        let angka2 = 1;
+
+        let a = 5;
+        a += 10;
+        console.log(a);
+
+        let username = "admin";
+        let password = "admin";
+        // == artinya membandingkan nilai apakah sama, === artinya membandingkan nilai + tipe data, ! artinya tidak sama dengan, !== artinya tidak sama dengan nilai + tipe data;
+        // >, <, >=, <=;
+
+        if (username == "admin") {
+            console.log("iya benerr");
+        }
+
+        console.log(5 === "5"); //false
+        console.log(5 > 10);
+        console.log(5 < 10);
+
+
+        if (username == "admin" && password == "admin") {
+            console.log("anda berhasil login");
+        } else {
+            console.log('login gagal');
+        }
+
+        // operator ternary : short if
+        let umur = 10;
+        let status = umur >= 20 ? 'Dewasa' : 'Anak-anak';
+        //kondisi ? nilaiTrueJika : nilaiFalseJika;
+        console.log(status);
+
+
+        switch (username) {
+            case: "admin":
+                console.log("iyaa itu admin")
+                break;
+            default:
+                console.log("Bukan admin");
+        }
+
+
+        console.log("Hasilnya adalah:", angka1 + angka2);
+        console.log(`Hasilnya adalah: ${angka1 + angka2}`);
+        console.log(nama_depan + " " + nama_belakang);
+        console.log(pesan)
+
+        // Javascript aritmatik
+        console.log(`Hasil perkalian dari 10*10 adalah : ${10 * 10}`);
+        console.log(10 * 10);
+    </script>
+
+</body>
+
+</html>

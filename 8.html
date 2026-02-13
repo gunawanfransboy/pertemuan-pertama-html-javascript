@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis</title>
+</head>
+
+<body>
+    <!-- 
+    hitung total ongkir
+    kota : Jakarta, Bandung, Surabaya
+    tarif per kg berbeda tiap kota
+    soal : hitung total ongkir
+    Jakarta, 10 kg 100.000
+
+    output: Total Ongkir : Rp. 100.000 -->
+
+    <script>
+        let kota = "Surabaya";
+        let tarif;
+        let berat = 10;
+
+        if (kota === "Jakarta") {
+            tarif = 10000;
+        } else if (kota === "Bandung") {
+            tarif = 11000;
+        } else if (kota === "Surabaya") {
+            tarif = 12000;
+        } else {
+            console.log("kota tidak ditemukan")
+        }
+        let ongkir = berat * tarif
+        console.log(`total ongkir : ${ongkir}`)
+
+
+    </script>
+
+</body>
+
+</html>

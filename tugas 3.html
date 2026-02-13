@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <style>
+        /* sidebar buka dan tutup start*/
+        .sidebar {
+            width: 118px;
+            min-height: 100vh;
+            transition: margin-left 0.3s ease;
+        }
+
+        /* sidebar buka dan tutup end */
+        .sidebar.closed {
+            margin-left: -118px;
+        }
+
+
+
+        .content {
+            flex: 1;
+        }
+
+        /* image di dalam card */
+        .product-img {
+            width: 42px;
+            height: 42px;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .product-card {
+            border-radius: 5px;
+        }
+
+        .discount-badge {
+            background-color: #ffb703;
+            color: #fff;
+            font-weight: 600;
+            border-radius: 8px;
+        }
+
+        .option-btn {
+            width: 40px;
+            height: 35px;
+            border: 1px solid #ddd;
+            background: #fff;
+            font-size: 14px;
+        }
+
+        .bag-icon {
+            font-size: 50px;
+        }
+
+        .avatar-circle {
+            width: 42px;
+            height: 42px;
+            background-color: #ffb703;
+            color: #fff;
+            border-radius: 50%;
+            font-weight: 600;
+            display: flex;
+
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- navbar -->
+    <nav class="navbar navbar-dark navbar-expand-lg bg-dark">
+        <div class="container-fluid">
+
+            <!-- logo sidebar -->
+            <button class="btn btn-outline-light" id="toggleSidebar"><i class="bi bi-list"></i></button>
+
+            <!-- logo dashboard -->
+            <a class="navbar-brand" href="#">Dashboard</a>
+
+            <!-- icon menu navbar -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- menu navbar -->
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+
+                <!-- tombol di navbar -->
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                    <!-- tombol home -->
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#">Home</a>
+                    </li>
+
+                    <!-- tombol link -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="tabel index 2.htm">Link</a>
+                    </li>
+
+                    <!-- tombol dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            Dropdown
+                        </a>
+
+                        <!-- tombol di dalam menu dropdown -->
+                        <ul class="dropdown-menu">
+
+                            <!-- tombol action di dalam menu dropdown -->
+                            <li><a class="dropdown-item" href="#">Action</a></li>
+
+                            <!-- tombol another action di dalam menu dropdown -->
+                            <li><a class="dropdown-item" href="#">Another action</a></li>
+
+                            <!-- tombol "lainnya" di dalam menu dropdown (menu terpisah)-->
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="#">Something else here</a></li>
+                        </ul>
+
+                    </li>
+
+                    <!-- tombol disabled -->
+                    <li class="nav-item">
+                        <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- div utama -->
+    <div class="d-flex">
+
+        <!-- sidebar -->
+        <aside id="sidebar" class="sidebar bg-light border-end p-3">
+
+            <ul class="nav nav-pills flex-column gap-2">
+
+                <li class="nav-item">
+                    <a class="nav-link text" href="#">Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark" href="#">User</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark" href="#">Profile</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-danger" href="#">Log out</a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- main -->
+        <main class="content p-4">
+
+            <div class="container-fluid">
+
+                <!-- row untuk kolom kanan dan kiri -->
+                <div class="row">
+
+                    <!-- kolom kiri -->
+                    <div class="col-lg-9 p-3">
+
+                        <!-- <div class="d-flex justify-content-between align-items-center mb-3"> -->
+
+                        <!-- search bar -->
+                        <!-- <h4 class="fw-bold me-4">All Menu</h4>
+              <input type="text" name="" id="" class="form-control w-50" placeholder="Cari Item Yang Anda Inginkan">
+            </div> -->
+
+                        <!-- kategori -->
+                        <!-- <div class="mb-3">
+              <button class="btn btn-outline-secondary btn-sm-active me-2">All</button>
+              <button class="btn btn-outline-secondary btn-sm-active me-2">Coffee</button>
+              <button class="btn btn-outline-secondary btn-sm-active me-2">Food</button>
+            </div> -->
+
+                        <!-- tab bar -->
+                        <ul class="nav nav-tabs" id="myTab" role="tablist">
+
+                            <!-- All Menu Tab -->
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="menu-tab" data-bs-toggle="tab"
+                                    data-bs-target="#menu-tab-pane" type="button" role="tab"
+                                    aria-controls="menu-tab-pane" aria-selected="true">All Menus</button>
+                            </li>
+
+                            <!-- Coffee and Beverage Tab -->
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="beverage-tab" data-bs-toggle="tab"
+                                    data-bs-target="#beverage-tab-pane" type="button" role="tab"
+                                    aria-controls="beverage-tab-pane" aria-selected="false">Coffee and
+                                    Beverage</button>
+                            </li>
+
+                            <!-- Food Tab -->
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="food-tab" data-bs-toggle="tab"
+                                    data-bs-target="#food-tab-pane" type="button" role="tab"
+                                    aria-controls="food-tab-pane" aria-selected="false">Food and
+                                    Snack</button>
+                            </li>
+
+                            <!-- Imaji Tab -->
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="imaji-tab" data-bs-toggle="tab"
+                                    data-bs-target="#imaji-tab-pane" type="button" role="tab"
+                                    aria-controls="imaji-tab-pane" aria-selected="false">Imaji at Home</button>
+                            </li>
+
+                        </ul>
+
+                        <!-- Tab Bar Content -->
+                        <div class="tab-content" id="myTabContent">
+
+                            <!-- All Menu Tab Content -->
+                            <div class="tab-pane fade show active" id="menu-tab-pane" role="tabpanel"
+                                aria-labelledby="menu-tab" tabindex="0">
+
+
+                                <!-- search bar -->
+                                <div>
+                                    <div class="d-flex justify-content-between align-items-center mt-2 mb-3">
+                                        <h2 class="fw-bold me-4">67</h2>
+                                        <p class="text-muted">products</p>
+                                        <div class="position-relative w-50">
+                                            <i
+                                                class="bi bi-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"></i>
+                                            <input type="text" class="form-control ps-5 border border-black"
+                                                placeholder="Cari Item Yang Anda Inginkan">
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <!-- row untuk kolom card product -->
+                                <div class="row g-3">
+
+                                    <!-- kolom untuk produk pertama -->
+                                    <div class="col-md-4">
+
+                                        <!-- card didalam kolom -->
+                                        <div class="card" style="max-width: 320px;">
+                                            <div class="card product-card">
+
+                                                <!-- header -->
+                                                <div class="d-flex align-items-center mb-2 ps-3">
+
+                                                    <!-- image didalam card -->
+                                                    <img src="assets/image/americano.jpg" alt="Americano"
+                                                        class="rounded-circle me-3" width=" 48" height="48">
+
+                                                    <!-- text disamping image -->
+                                                    <div>
+                                                        <h6 class="mb-0 fw-bold">Americano</h6>
+                                                        <small class="text-muted">Coffee & Beverage</small>
+                                                    </div>
+                                                </div>
+
+                                                <!-- harga -->
+                                                <div class="d-flex align-items-center gap-2 mb-2 ps-3">
+                                                    <h4 class="mb-0 fw-bold">$4.00</h4>
+
+                                                    <!-- tag "del" agar text tercoret -->
+                                                    <del class="text-muted">$8.00</del>
+
+                                                    <!-- logo diskon -->
+                                                    <span class="discount-badge">
+                                                        <i class="bi bi-tag">50%</i>
+                                                    </span>
+
+                                                </div>
+
+                                                <!-- stock -->
+                                                <p class="text-muted mb-3 ps-3">
+                                                    Ready Stock <span class="fw-bold text-dark">58 Pcs</span>
+                                                </p>
+
+                                                <!-- pilihan temperature dan size -->
+                                                <div class="d-flex gap-1">
+
+                                                    <!-- temperature -->
+                                                    <div class="mb-2 ps-3">
+                                                        <small class="text-muted d-block mb-1">Temperature</small>
+                                                        <div class="d-flex gap-2">
+                                                            <button class="option-btn">Ice</button>
+                                                            <button class="option-btn active">Hot</button>
+                                                        </div>
+                                                    </div>
+
+                                                    <!-- size -->
+                                                    <div class="ps-3 mb-3">
+                                                        <small class="text-muted d-block mb-1">Size</small>
+                                                        <div>
+                                                            <button class="option-btn">S</button>
+                                                            <button class="option-btn active">M</button>
+                                                            <button class="option-btn">L</button>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+
+
+
+
+                                        </div>
+
+                                    </div>
+
+                                    <!-- kolom untuk produk kedua -->
+                                    <div class="col-md-4">
+
+                                        <!-- card didalam kolom -->
+                                        <div class="card" style="max-width: 320px;">
+                                            <div class="card product-card">
+
+                                                <!-- header -->
+                                                <div class="d-flex align-items-center mb-2 ps-3">
+
+                                                    <!-- image didalam card -->
+                                                    <img src="assets/image/americano.jpg" alt="Americano"
+                                                        class="rounded-circle me-3" width=" 48" height="48">
+
+                                                    <!-- text disamping image -->
+                                                    <div>
+                                                        <h6 class="mb-0 fw-bold">Americano</h6>
+                                                        <small class="text-muted">Coffee & Beverage</small>
+                                                    </div>
+                                                </div>
+
+                                                <!-- harga -->
+                                                <div class="d-flex align-items-center gap-2 mb-2 ps-3">
+                                                    <h4 class="mb-0 fw-bold">$4.00</h4>
+
+                                                    <!-- tag "del" agar text tercoret -->
+                                                    <del class="text-muted">$8.00</del>
+
+                                                    <!-- logo diskon -->
+                                                    <span class="discount-badge">
+                                                        <i class="bi bi-tag">50%</i>
+                                                    </span>
+
+                                                </div>
+
+                                                <!-- stock -->
+                                                <p class="text-muted mb-3 ps-3">
+                                                    Ready Stock <span class="fw-bold text-dark">58 Pcs</span>
+                                                </p>
+
+                                                <!-- pilihan temperature dan size -->
+                                                <div class="d-flex gap-1">
+
+                                                    <!-- temperature -->
+                                                    <div class="mb-2 ps-3">
+                                                        <small class="text-muted d-block mb-1">Temperature</small>
+                                                        <div class="d-flex gap-2">
+                                                            <button class="option-btn">Ice</button>
+                                                            <button class="option-btn active">Hot</button>
+                                                        </div>
+                                                    </div>
+
+                                                    <!-- size -->
+                                                    <div class="ps-3 mb-3">
+                                                        <small class="text-muted d-block mb-1">Size</small>
+                                                        <div>
+                                                            <button class="option-btn">S</button>
+                                                            <button class="option-btn active">M</button>
+                                                            <button class="option-btn">L</button>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+
+
+
+
+                                        </div>
+
+                                    </div>
+
+                                    <!-- kolom untuk produk ketiga -->
+                                    <div class="col-md-4">
+
+                                        <!-- card didalam kolom -->
+                                        <div class="card" style="max-width: 320px;">
+                                            <div class="card product-card">
+
+                                                <!-- header -->
+                                                <div class="d-flex align-items-center mb-2 ps-3">
+
+                                                    <!-- image didalam card -->
+                                                    <img src="assets/image/americano.jpg" alt="Americano"
+                                                        class="rounded-circle me-3" width=" 48" height="48">
+
+                                                    <!-- text disamping image -->
+                                                    <div>
+                                                        <h6 class="mb-0 fw-bold">Americano</h6>
+                                                        <small class="text-muted">Coffee & Beverage</small>
+                                                    </div>
+                                                </div>
+
+                                                <!-- harga -->
+                                                <div class="d-flex align-items-center gap-2 mb-2 ps-3">
+                                                    <h4 class="mb-0 fw-bold">$4.00</h4>
+
+                                                    <!-- tag "del" agar text tercoret -->
+                                                    <del class="text-muted">$8.00</del>
+
+                                                    <!-- logo diskon -->
+                                                    <span class="discount-badge">
+                                                        <i class="bi bi-tag">50%</i>
+                                                    </span>
+
+                                                </div>
+
+                                                <!-- stock -->
+                                                <p class="text-muted mb-3 ps-3">
+                                                    Ready Stock <span class="fw-bold text-dark">58 Pcs</span>
+                                                </p>
+
+                                                <!-- pilihan temperature dan size -->
+                                                <div class="d-flex gap-1">
+
+                                                    <!-- temperature -->
+                                                    <div class="mb-2 ps-3">
+                                                        <small class="text-muted d-block mb-1">Temperature</small>
+                                                        <div class="d-flex gap-2">
+                                                            <button class="option-btn">Ice</button>
+                                                            <button class="option-btn active">Hot</button>
+                                                        </div>
+                                                    </div>
+
+                                                    <!-- size -->
+                                                    <div class="ps-3 mb-3">
+                                                        <small class="text-muted d-block mb-1">Size</small>
+                                                        <div>
+                                                            <button class="option-btn">S</button>
+                                                            <button class="option-btn active">M</button>
+                                                            <button class="option-btn">L</button>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+
+
+
+
+                                        </div>
+
+                                    </div>
+
+
+                                </div>
+                            </div>
+
+                            <!-- Coffee and Beverage Tab Content -->
+                            <div class="tab-pane fade" id="beverage-tab-pane" role="tabpanel"
+                                aria-labelledby="profile-tab" tabindex="0">Beverage</div>
+
+                            <!-- Food Tab Content -->
+                            <div class="tab-pane fade" id="food-tab-pane" role="tabpanel" aria-labelledby="food-tab"
+                                tabindex="0">
+                                Food
+                            </div>
+
+                            <!-- Imaji Tab Content -->
+                            <div class="tab-pane fade" id="imaji-tab-pane" role="tabpanel" aria-labelledby="imaji-tab"
+                                tabindex="0">
+                                Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestiae nobis id vero eius
+                                reprehenderit
+                                sequi quas error distinctio reiciendis nulla unde vel nostrum quo, molestias nisi sunt!
+                                Quia, sapiente
+                                voluptatem!
+                            </div>
+
+
+                        </div>
+
+
+                    </div>
+
+                    <!-- kolom kanan -->
+                    <div class="col-lg-3 p-4">
+
+                        <!-- order list details-->
+                        <ul class="nav nav-tabs" id="myTab" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="home-tab" data-bs-toggle="tab"
+                                    data-bs-target="#home-tab-pane" type="button" role="tab"
+                                    aria-controls="home-tab-pane" aria-selected="true">Order Detail</button>
+                            </li>
+
+                            <!-- order saved -->
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="profile-tab" data-bs-toggle="tab"
+                                    data-bs-target="#profile-tab-pane" type="button" role="tab"
+                                    aria-controls="profile-tab-pane" aria-selected="false">Order Saved</button>
+                            </li>
+                        </ul>
+
+                        <!-- tab content -->
+                        <div class="tab-content" id="myTabContent">
+
+                            <!-- tab 1 -->
+                            <div class="tab-pane fade show active" id="home-tab-pane" role="tabpanel"
+                                aria-labelledby="home-tab" tabindex="0">
+
+                                <!-- Order List Details -->
+                                <div class="card order-card p-3" style="max-width: 340px; min-height: 600px;">
+                                    <div class="d-flex justify-content-between align-items-start mb-3">
+                                        <small class="text-muted">Order Id<strong>#001</strong></small>
+                                    </div>
+                                    <!-- Customer Info -->
+                                    <div class="d-flex align-items-center mb-4">
+
+                                        <!-- Customer Avatar -->
+                                        <div class="avatar-circle me-3">T2</div>
+                                        <!-- Customer Name -->
+                                        <div>
+                                            <small class="text-muted d-block">Customer Name</small>
+                                            <div class="d-flex align-items-center gap-2 fw-semibold">Ravi
+                                                Kamil
+                                                <i class="bi bi-star"></i>
+
+                                                <!-- edit customer button -->
+                                                <button class="btn btn-sm ms-auto edit-btn"><i
+                                                        class="bi bi-pencil-square"></i></button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- top card -->
+                                    <div class="card p-3 mb-2" style="max-width: 520px;">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div class="d-flex align-items-center gap-3">
+                                                <img src="assets/image/americano.jpg" alt="Product" width="53"
+                                                    height="52">
+
+                                                <div class="fw-semibold">Americano</div>
+                                                <small class="text-muted">Rp. 15.000,-</small>
+                                            </div>
+                                            <button class="btn btn-sm"><i class="bi bi-pencil-square"></i></button>
+                                        </div>
+
+                                        <!-- middle -->
+                                        <div class="d-flex justify-content-between align-items-center my-3">
+
+                                            <!-- quantity -->
+                                            <div class="d-flex align-items-center gap-1">
+
+                                                <button class="qty-btn btn btn-outline-secondary btn-sm">+</button>
+                                                <span class="fw-semibold">2</span>
+                                                <button class="qty-btn btn btn-outline-secondary btn-sm">-</button>
+
+                                            </div>
+
+                                            <!-- total harga -->
+                                            <div class="fw-semibold">
+                                                Rp. 30.000,-
+                                            </div>
+                                        </div>
+                                        <!-- temperature dan size -->
+                                        <div class="d-flex flex-wrap gap-2">
+                                            <span class="border border-secondary p-1">Temperature: Ice</span>
+                                            <span class="border border-secondary p-1">Size: Large</span>
+                                            <span class="border border-secondary p-1">Sugar: Normal</span>
+                                            <span class="border border-secondary p-1">Topping: Boba</span>
+                                        </div>
+
+                                        <div class="card-footer">
+                                            <small class="text-muted"><i class="bi bi-card-text"></i> 1 Item No
+                                                Sugar, 2 Items Normal Sugar</small>
+                                        </div>
+                                    </div>
+
+                                    <!-- collapse -->
+                                    <p class="d-inline-flex gap-1">
+                                        <button class="btn btn-primary" type="button" data-bs-toggle="collapse"
+                                            data-bs-target="#collapseExample" aria-expanded="false"
+                                            aria-controls="collapseExample">Order Summary</button>
+                                    </p>
+                                    <div class="d-flex justify-content-center">
+                                        <div class="collapse" id="collapseExample">
+                                            <div class="card card-body" style="width: 300px;">
+                                                <div class="text-center">
+                                                    _____________________
+                                                </div>
+                                                <div class="text-muted">
+                                                    <div class="d-flex justify-content-between mb-2">
+                                                        <small>Subtotal</small>
+                                                        <small>Rp.0</small>
+                                                    </div>
+
+                                                    <div class="d-flex justify-content-between mb-2">
+                                                        <small>Discount</small>
+                                                        <small>Rp.0</small>
+                                                    </div>
+                                                    <div class="d-flex justify-content-between mb-2">
+                                                        <small>Tax 12%</small>
+                                                        <small>Rp.0</small>
+                                                    </div>
+                                                </div>
+                                                <div class="text-center">
+                                                    _____________________
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="border border-secondary p-2 mt-2">
+                                            <div class="d-flex justify-content-between">
+                                                <small>Total Bill</small>
+                                                <small>Rp.0</small>
+                                            </div>
+
+                                            <div class="d-flex justify-content-center gap-2">
+                                                <button>Saved Order</button>
+                                                <button>Payment</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- <div class="empty-state text-center my-auto">
+                                                <div class="bag-icon mb-3">
+                                                    <i class="bi bi-bag"></i>
+                                                </div>
+                                                <p class="text-muted">No Products Have Been Selected Yet.</p>
+                                            </div> -->
+
+                                <!-- product image -->
+                                <!-- <img src="assets/image/americano.jpg" alt="product image"
+                                        class="product-img me-3"> -->
+
+                                <!-- product details -->
+                                <!-- <div class="flex-grow-1">
+                                            <h6 class="mb-1 fw-bold">Americano</h6>
+                                            <small class="text-muted">$4.00</small>
+                                        </div>
+                                        <div class="text-end"> -->
+
+                                <!-- product change/edit
+                                            <button class="btn btn-sm mb-2"><i
+                                                class="bi bi-pencil-square"></i></button> -->
+
+                                <!-- add product quantity on the right -->
+                                <!-- 
+                                                    <div class="d-flex align-items-start-1">
+                                                        
+                                                    </div>
+                                                    
+                                                    <div class="d-flex col align-items-start mt-3 gap-2">
+                                                        <button class="btn btn-sm btn-outline-secondary">-</button>
+                                                        <span>1</span>
+                                                        <button class="btn btn-sm btn-outline-secondary">+</button>
+                                                    </div> -->
+                                <!-- product card -->
+                                <!-- <div class="card mb-3 p-3">
+                                        <div class="d-flex align-items-center"> -->
+
+                                <!-- bag icon -->
+                                <!-- <i class="bi bi-bag"></i>
+                                        </div> -->
+
+
+
+
+
+                                <!-- tab 2 -->
+                                <div class="tab-pane fade" id="profile-tab-pane" role="tabpanel"
+                                    aria-labelledby="profile-tab" tabindex="0">...</div>
+                            </div>
+
+                        </div>
+
+                    </div>
+        </main>
+
+    </div>
+
+    <!-- script bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+
+    <!-- sidebar script -->
+    <script>
+        const toggleBtn = document.querySelector('#toggleSidebar');
+        const sidebar = document.querySelector('#sidebar');
+
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('closed');
+        });
+    </script>
+    <!-- bag icon source -->
+    <!-- <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-bag"
+        viewBox="0 0 16 16">
+        <path
+            d="M8 1a2.5 2.5 0 0 1 2.5 2.5V4h-5v-.5A2.5 2.5 0 0 1 8 1m3.5 3v-.5a3.5 3.5 0 1 0-7 0V4H1v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4zM2 5h12v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z" />
+    </svg> -->
+</body>
+
+</html>

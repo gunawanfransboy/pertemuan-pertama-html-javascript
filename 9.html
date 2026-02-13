@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis II</title>
+</head>
+
+<body>
+
+    <!-- buatlah sistem passing grade 
+siswa dinyatakan lulus ketika memenuhi semua syarat sebagai berikut:
+1. nilai teori 75
+2. nilai praktek minimal 80
+3. kehadiran minimal 90%
+4. tidak memiliki pelanggaran = true/false
+
+ketentuan:
+jika rata-rata > 90 maka lulus dengan predikat sangat baik
+rata-rata > 85 lulus dengan predikat baik
+selain itu lulus
+
+kehadiran kurang dari 90% tidak lulus (kehadiran kurang)
+nilai teori kurang dari 75 tidak lulus (teori kurang)
+nilai praktek kurang dari 80 tidak lulus (praktek kurang)
+jika ada pelanggaran berat tidak lulus (pelanggaran disiplin)
+
+output
+    nama : Reza Ibrahim
+    rata-rata : 81,5
+    status : lulus
+
+    (nilaiTeori + nilaiPraktek) /2
+
+-->
+
+    <script>
+
+        let namaSiswa = "Reza Ibrahim";
+        let nilaiTeori = 80;
+        let nilaiPraktek = 95;
+        let nilaiKehadiran = 95;
+        let PelanggaranBerat = true;
+        let Ratarata = (nilaiTeori + nilaiPraktek) / 2;
+        let Status;
+        let Predikat;
+
+        if (Ratarata > 90) {
+            Predikat = "Sangat Baik";
+        } else if (Ratarata > 85) {
+            Predikat = "Baik";
+        } else {
+            Predikat = "Lulus";
+        }
+
+        if (nilaiKehadiran < 90) {
+            status = "Tidak Lulus (kehadiran kurang)"
+        } else if (nilaiTeori < 75) {
+            status = "Tidak Lulus (nilai teori kurang)"
+        } else if (nilaiPraktek < 80) {
+            status = "Tidak Lulus (nilai praktek kurang)"
+        } else if (PelanggaranBerat == true) {
+            status = "Tidak Lulus (Pelanggaran Disiplin)"
+        } else { status = "Lulus" }
+
+
+        console.log(`Nama: ${namaSiswa}`);
+        console.log(`Rata-rata: ${Ratarata}`);
+        console.log(`Status: ${status}`);
+        if (status === "Lulus") {
+            console.log(`Predikat: ${Predikat}`);
+        }
+
+    </script>
+
+</body>
+
+</html>

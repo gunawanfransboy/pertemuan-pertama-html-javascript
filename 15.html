@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Object Javascript</title>
+</head>
+
+<body>
+
+
+    <h3>Object</h3>
+    <script>
+        // const siswa = []; array
+        const siswa = {
+            nama: 'Gunawan',
+            umur: 31,
+            jurusan: "Web"
+        }; //:object
+        siswa.alamat = 'Bekasi';
+        siswa.nama = 'Budi';
+        siswa.gender = 'laki-laki';
+
+        console.log(siswa);
+        console.log(siswa.nama);
+        console.log(siswa.umur);
+        console.log(siswa.jurusan);
+        console.log(siswa.gender);
+
+        for (let key in siswa) {
+            console.log(`${key} : ${siswa[key]}`);
+        }
+
+        Object.keys(siswa).forEach(function (key) {
+            console.log(`${key} : ${siswa[key]}`);
+
+        })
+
+        const peserta = [
+            {
+                nama: 'Budi',
+                umur: 25,
+                jurusan: 'Web',
+                nilai: 65,
+            },
+            {
+                nama: 'Gunawan',
+                umur: 31,
+                jurusan: 'Web',
+                nilai: 80,
+            },
+            {
+                nama: 'Bambang',
+                umur: 27,
+                jurusan: 'Web',
+                nilai: 100,
+            }
+
+        ]
+
+        peserta.push({ nama: "Andi", umur: 28, jurusan: "Web", nilai: 90 })
+        // splice untuk mengedit atau menghapus data
+        const remove = peserta.splice(3, 1); //delete index
+
+        //findIndex()
+        const index = peserta.findIndex(item => item.nama === 'Budi');
+        if (index !== -1) {
+            peserta.splice(index, 1);
+        }
+        console.log(peserta[0].nama);
+        const pesertaBaru = peserta.filter(item => item.nama !== "Gunawan");
+        console.log(pesertaBaru);
+        console.log(peserta);
+
+    </script>
+</body>
+
+</html>

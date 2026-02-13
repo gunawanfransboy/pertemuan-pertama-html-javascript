@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Javascript</title>
+</head>
+
+<body>
+
+
+    <script>
+        // variable : sebuah wadah yang bisa menampung apa saja
+        // di Javascript dipakai: let (tidak bisa redeclare variable), var, const: nilai tetap;
+        const nama = "Reza";
+        // nama = "bambang";
+        let hp = "0836463743848";
+        hp = "08293884738";
+        var alamat = "Bekasi";
+        var alamat = "Bekasi";
+
+        // PHP ($) : $nama
+        // {} untuk objek, [] untuk array
+        const peserta = {
+            nama: "Budi"
+        };
+
+        // imutable artinya nilai peserta akan tetap
+        const pesertaBaru = {
+            ...peserta,
+            nama: "Wawan"
+
+        }
+        peserta.alamat = "Bekasi";
+        console.log(pesertaBaru);
+        // output harusnya = {nama: Wawan, nama: Budi}
+        // peserta.nama = "Wawan";
+        // console.log(peserta.nama);
+        // ". disebut objek;"
+
+        document.write = "tes kami sedang belajar Javascript";
+
+        console.log(alamat);
+        console.log(hp);
+        console.log(nama)
+
+    </script>
+</body>
+
+</html>
